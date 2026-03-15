@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Наше свидание ❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+}
+
+/* карточка */
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+width:360px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+z-index:2;
+}
+
+h1{
+color:#ff4d6d;
+margin-bottom:10px;
+}
+
+p{
+color:#555;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #ddd;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff2d55;
+transform:scale(1.05);
+}
+
+.result{
+margin-top:20px;
+font-size:16px;
+color:#444;
+}
+
+/* сердечки */
+
+.heart{
+position:absolute;
+color:white;
+font-size:20px;
+animation:fall 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+}
+100%{
+transform:translateY(110vh);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Выбери наше свидание 💕</h1>
+
+<p>Я сделаю для тебя всё что ты выберешь</p>
+
+<input type="date" id="date">
+
+<input type="time" id="time">
+
+<select id="wish">
+<option>Романтический ужин 🍝</option>
+<option>Прогулка 🌙</option>
+<option>Кино вместе 🎬</option>
+<option>Сюрприз от меня 🎁</option>
+<option>Любое желание 😌</option>
+</select>
+
+<button onclick="choose()">Выбрать ❤️</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function choose(){
+
+let date=document.getElementById("date").value
+let time=document.getElementById("time").value
+let wish=document.getElementById("wish").value
+
+document.getElementById("result").innerHTML=
+"Я запомнил ❤️<br><br>Дата: "+date+
+"<br>Время: "+time+
+"<br>Желание: "+wish+
+"<br><br>Я всё подготовлю для тебя 💌"
+
+}
+
+/* сердечки */
+
+function createHeart(){
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.animationDuration=(3+Math.random()*5)+"s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},6000)
+
+}
+
+setInterval(createHeart,300)
+
+</script>
+
+</body>
+</html>
